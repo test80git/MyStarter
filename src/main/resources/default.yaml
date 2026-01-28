@@ -1,6 +1,8 @@
 # Пример конфигурации
 openweathermap-starter:
   # SDK-ключ для OpenWeatherMap
-  sdk-key: bd5e378503939ddaee76f12ad7a97608
+  sdk-key: "6901e63c13dff4437b38dfb50f439837"
   # Город, для которого стартер будет поставлять погодные данные
   city: Moscow
+  connection-timeout: 20000  # 20 секунд
+  read-timeout: 25000        # 25 секунд

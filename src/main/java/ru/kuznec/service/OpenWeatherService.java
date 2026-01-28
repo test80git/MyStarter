@@ -1,7 +1,6 @@
 package ru.kuznec.service;
 
 import com.github.prominence.openweathermap.api.OpenWeatherMapClient;
-import com.github.prominence.openweathermap.api.conf.TimeoutSettings;
 import com.github.prominence.openweathermap.api.enums.UnitSystem;
 import com.github.prominence.openweathermap.api.model.AtmosphericPressure;
 import com.github.prominence.openweathermap.api.model.Temperature;
@@ -18,12 +17,11 @@ public class OpenWeatherService {
      * OpenWeatherMap клиент из библиотеки openweathermap-api.
      */
     private final OpenWeatherMapClient client;
-private final TimeoutSettings timeoutSettings;
 
-    public OpenWeatherService(String defaultCity, OpenWeatherMapClient client, TimeoutSettings timeoutSettings) {
+    public OpenWeatherService(String defaultCity, OpenWeatherMapClient client) {
         this.defaultCity = defaultCity;
         this.client = client;
-        this.timeoutSettings = timeoutSettings;
+
     }
 
     /*
@@ -31,19 +29,11 @@ private final TimeoutSettings timeoutSettings;
      * @return строка с описанием текущей погоды
      */
     public String getTemperature() {
-        Integer timeout = timeoutSettings.getConnectionTimeout();
-        Integer readTimeout = timeoutSettings.getReadTimeout();
-        System.out.println("\ntimeout = " + timeout + " readTimeout = " + readTimeout);
-      timeoutSettings.setReadTimeout(3000);
-      timeoutSettings.setConnectionTimeout(3000);
-
         CurrentWeatherRequester requester = client.currentWeather();
-
         SingleResultCurrentWeatherRequestTerminator terminator = requester.single()
                 .byCityName(defaultCity)
                 .unitSystem(UnitSystem.METRIC) // позволяет получать замеры в Цельсиях
                 .retrieve();
-
         Temperature temperature = terminator.asJava().getTemperature();
 
         return temperature.toString();
@@ -54,7 +44,7 @@ private final TimeoutSettings timeoutSettings;
 
         SingleResultCurrentWeatherRequestTerminator terminator = requester.single()
                 .byCityName(defaultCity)
-                .unitSystem(UnitSystem.METRIC) // позволяет получать замеры в Цельсиях
+                .unitSystem(UnitSystem.STANDARD) // позволяет получать замеры в Цельсиях
                 .retrieve();
 
         AtmosphericPressure atmosphericPressure = terminator.asJava().getAtmosphericPressure();

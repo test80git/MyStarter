@@ -6,6 +6,8 @@ import org.springframework.boot.context.properties.ConfigurationProperties;
 public class OpenWeatherMapProperties {
     private String sdkKey;
     private String city;
+    private int connectionTimeout = 10000; // 10 сек
+    private int readTimeout = 15000; // 15 сек
 
     public String getSdkKey() {
         return sdkKey;
@@ -21,5 +23,21 @@ public class OpenWeatherMapProperties {
 
     public void setCity(String city) {
         this.city = city;
+    }
+
+    public int getConnectionTimeout() {
+        return connectionTimeout;
+    }
+
+    public void setConnectionTimeout(int connectionTimeout) {
+        this.connectionTimeout = connectionTimeout;
+    }
+
+    public int getReadTimeout() {
+        return readTimeout;
+    }
+
+    public void setReadTimeout(int readTimeout) {
+        this.readTimeout = readTimeout;
     }
 }
