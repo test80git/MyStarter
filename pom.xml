@@ -4,7 +4,7 @@
 
     <groupId>ru.kuznec</groupId>
     <artifactId>openweathermap-starter</artifactId>
-    <version>0.2</version>
+    <version>0.3</version>
     <packaging>jar</packaging>
 
     <name>openweathermap-starter</name>

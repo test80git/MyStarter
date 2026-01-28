@@ -24,32 +24,46 @@ public class OpenWeatherService {
 
     }
 
-    /*
-     * Получить текстовое описание погоды для выбранного города.
-     * @return строка с описанием текущей погоды
-     */
-    public String getTemperature() {
-        CurrentWeatherRequester requester = client.currentWeather();
-        SingleResultCurrentWeatherRequestTerminator terminator = requester.single()
-                .byCityName(defaultCity)
-                .unitSystem(UnitSystem.METRIC) // позволяет получать замеры в Цельсиях
-                .retrieve();
-        Temperature temperature = terminator.asJava().getTemperature();
 
+    // Существующий метод использует defaultCity
+    public String getTemperature() {
+        return getTemperature(defaultCity);
+    }
+
+    // Новый метод с параметром города
+    public String getTemperature(String city) {
+        CurrentWeatherRequester requester = client.currentWeather();
+
+        SingleResultCurrentWeatherRequestTerminator terminator = requester.single()
+                .byCityName(city)  // Используем переданный город
+                .unitSystem(UnitSystem.METRIC)
+                .retrieve();
+
+        Temperature temperature = terminator.asJava().getTemperature();
         return temperature.toString();
     }
 
+
+    // Аналогично для атмосферного давления
     public String getAtmosphere() {
+        return getAtmosphere(defaultCity);
+    }
+
+    public String getAtmosphere(String city) {
         CurrentWeatherRequester requester = client.currentWeather();
 
         SingleResultCurrentWeatherRequestTerminator terminator = requester.single()
-                .byCityName(defaultCity)
-                .unitSystem(UnitSystem.STANDARD) // позволяет получать замеры в Цельсиях
+                .byCityName(city)  // Используем переданный город
+                .unitSystem(UnitSystem.METRIC)
                 .retrieve();
-
         AtmosphericPressure atmosphericPressure = terminator.asJava().getAtmosphericPressure();
 
-        return atmosphericPressure.toString();
+        System.out.println("Atmospheric: "+atmosphericPressure.toString());
+        Double seaLevelValue = atmosphericPressure.getSeaLevelValue();
+        double v = seaLevelValue * 7.50064E-01;
+        System.out.println("value: " + v);
+
+        return String.valueOf(v);
     }
 
 }
